@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benchmark Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf9f6;--white:#ffffff;--warm-50:#f5f3ef;--warm-100:#ebe8e2;--warm-200:#d8d3ca;
+  --text-1:#1a1917;--text-2:#4a4843;--text-3:#8a8680;--text-4:#b5b0a8;
+  --accent:#6c63ff;--accent-soft:#8b84ff;--accent-bg:rgba(108,99,255,.06);--accent-border:rgba(108,99,255,.15);
+  --rose:#e8a0b4;--rose-soft:rgba(232,160,180,.1);
+  --green:#4caf82;--amber:#d4a24c;--red:#d45c5c;
+  --border:rgba(0,0,0,.07);--border-light:rgba(0,0,0,.04);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.04);--shadow-md:0 4px 16px rgba(0,0,0,.06);--shadow-lg:0 8px 30px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--text-2);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+::selection{background:var(--accent);color:#fff}
+
+.screen{display:none;animation:fadeUp .3s ease}.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+a{text-decoration:none;color:inherit}
+
+.nav-link{color:var(--text-3);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:20px 0;border-bottom:1.5px solid transparent;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;font-family:inherit}
+.nav-link:hover{color:var(--text-1)}.nav-link.active{color:var(--text-1);border-bottom-color:var(--text-1)}
+
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;transition:all .3s;cursor:pointer;overflow:hidden}
+.card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:transparent}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:600;padding:10px 22px;border-radius:10px;border:none;cursor:pointer;transition:all .2s;letter-spacing:.01em}
+.btn-primary{background:var(--text-1);color:var(--white)}.btn-primary:hover{background:#333;box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--text-2);border:1.5px solid var(--border)}.btn-outline:hover{border-color:var(--text-4);background:var(--warm-50)}
+
+.cat-pill{padding:8px 18px;border-radius:100px;font-size:13px;font-weight:500;border:1.5px solid var(--border);background:transparent;color:var(--text-3);cursor:pointer;transition:all .2s;font-family:inherit}
+.cat-pill:hover{color:var(--text-1);border-color:var(--warm-200)}
+.cat-pill.active{background:var(--text-1);color:var(--white);border-color:var(--text-1)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.02em}
+
+.video-area{background:linear-gradient(155deg,#e8e4dd 0%,#d8d3ca 50%,#c8c2b8 100%);position:relative;overflow:hidden}
+.video-area::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(108,99,255,.04) 0%,transparent 60%)}
+
+.kp-dot{width:11px;height:11px;border-radius:50%;position:absolute;top:-4px;cursor:pointer;transition:all .2s;z-index:2;border:2px solid var(--white);box-shadow:var(--shadow-sm)}.kp-dot:hover{transform:scale(1.4)}
+
+.progress-bar{height:5px;border-radius:3px;background:var(--warm-100);overflow:hidden}.progress-bar>div{height:100%;border-radius:3px;transition:width .6s ease}
+
+.cal-day{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:13px;font-weight:400;color:var(--text-3);cursor:pointer;transition:all .15s}
+.cal-day:hover{background:var(--warm-50);color:var(--text-1)}
+.cal-day.has-act{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.cal-day.today{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-weight:600}
+.cal-day.dim{color:var(--warm-200)}
+
+.score-ring{width:136px;height:136px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.sev-major{background:rgba(212,92,92,.06);border-left:3px solid var(--red);border-radius:12px;padding:22px}
+.sev-moderate{background:rgba(212,162,76,.06);border-left:3px solid var(--amber);border-radius:12px;padding:22px}
+.sev-minor{background:rgba(76,175,130,.06);border-left:3px solid var(--green);border-radius:12px;padding:22px}
+
+.upvote{color:var(--text-4);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;background:none;border:none;font-family:inherit}
+.upvote:hover{color:var(--accent)}
+
+.serif{font-family:'DM Serif Display',Georgia,serif}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav style="background:rgba(250,249,246,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:50">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:60px">
+    <div style="display:flex;align-items:center;gap:40px">
+      <a href="#" onclick="showScreen('landing')" style="display:flex;align-items:center;gap:10px">
+        <div style="width:32px;height:32px;background:var(--text-1);border-radius:9px;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        </div>
+        <span style="font-size:15px;font-weight:700;color:var(--text-1);letter-spacing:-.02em">Benchmark Coach</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:28px">
+        <button onclick="showScreen('landing')" class="nav-link active" id="nav-landing">Browse</button>
+        <button onclick="showScreen('dashboard')" class="nav-link" id="nav-dashboard">Dashboard</button>
+        <button onclick="showScreen('progress')" class="nav-link" id="nav-progress">Progress</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <button onclick="showScreen('upload')" class="btn btn-primary" style="padding:8px 18px;font-size:12px;border-radius:8px;letter-spacing:.03em">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        NEW BENCHMARK
+      </button>
+      <div style="width:34px;height:34px;background:linear-gradient(135deg,var(--rose),var(--accent-soft));border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);box-shadow:var(--shadow-sm)">
+        <span style="font-size:11px;font-weight:700;color:#fff">YZ</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ BROWSE ═══ -->
+<div id="screen-landing" class="screen active">
+  <!-- Compact Hero Bar -->
+  <div style="background:var(--white);border-bottom:1px solid var(--border-light)">
+    <div style="max-width:1280px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:flex;align-items:center;gap:14px;flex-shrink:0">
+        <h1 class="serif" style="font-size:24px;color:var(--text-1);font-weight:400;letter-spacing:-.01em;white-space:nowrap">Learn by Comparing</h1>
+        <div style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:100px;padding:3px 10px;flex-shrink:0">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span style="font-size:11px;font-weight:600;color:var(--accent)">AI-Powered</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex:1;max-width:480px;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:3px">
+        <svg style="margin-left:10px;color:var(--text-4);flex-shrink:0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="Search benchmarks..." style="flex:1;background:transparent;border:none;color:var(--text-1);font-size:13px;padding:6px 4px;outline:none;font-family:inherit">
+        <button class="btn btn-primary" style="padding:6px 16px;font-size:11px;border-radius:7px">SEARCH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div style="max-width:1280px;margin:0 auto;padding:36px 32px 64px">
+    <div style="display:flex;gap:36px">
+      <!-- Grid -->
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <span style="font-size:12px;font-weight:600;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase">Public Benchmarks</span>
+          <select style="font-size:13px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;color:var(--text-2);font-family:inherit;outline:none;cursor:pointer">
+            <option>Most Popular</option><option>Newest</option><option>Highest Rated</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+          <!-- Card 1 -->
+          <div class="card" onclick="showScreen('view')">
+            <div class="video-area" style="height:190px;display:flex;align-items:center;justify-content:center;border-radius:15px 15px 0 0">
+              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.8);transition:all .25s;z-index:1;box-shadow:var(--shadow-md)" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text-1)"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="badge" style="position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(4px);color:var(--text-2);border:1px solid rgba(0,0,0,.06)">Piano</span>
+              <span style="position:absolute;bottom:14px;right:14px;font-size:10px;font-weight:600;color:var(--text-3);background:rgba(255,255,255,.8);padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px);letter-spacing:.03em">YOUTUBE</span>
+              <span style="position:absolute;bottom:14px;left:14px;font-size:11px;font-family:ui-monospace,monospace;color:var(--text-3);background:rgba(255,255,255,.8);padding:2px 7px;border-radius:5px;backdrop-filter:blur(4px)">4:12</span>
+            </div>
+            <div style="padding:18px 20px 20px">
+              <h3 style="font-size:16px;font-weight:600;color:var(--text-1);line-height:1.35;margin-bottom:6px;letter-spacing:-.01em">Chopin Nocturne Op.9 No.2 — Hand Position</h3>
+              <p style="font-size:13px;color:var(--text-3);display:flex;align-items:center;gap:6px">6 key points<span style="color:var(--warm-200)">&middot;</span>89 comparisons</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light)">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:26px;height:26px;background:linear-gradient(135deg,#a8e6cf,#55c89a);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);box-shadow:var(--shadow-sm)"><span style="font-size:9px;font-weight:700;color:#fff">JD</span></div>
+                  <span style="font-size:12px;color:var(--text-3)">JaneDoe</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:5px">
+                  <span style="font-size:14px;font-weight:700;color:var(--accent)">72</span>
+                  <span style="font-size:10px;color:var(--text-4);font-weight:500">avg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card">
+            <div class="video-area" style="height:190px;display:flex;align-items:center;justify-content:center;border-radius:15px 15px 0 0">
+              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.8);z-index:1;box-shadow:var(--shadow-md)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text-1)"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="badge" style="position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);color:var(--text-2);border:1px solid rgba(0,0,0,.06)">Guitar</span>
+              <span style="position:absolute;bottom:14px;right:14px;font-size:10px;font-weight:600;color:var(--text-3);background:rgba(255,255,255,.8);padding:3px 8px;border-radius:6px;letter-spacing:.03em">GDRIVE</span>
+              <span style="position:absolute;bottom:14px;left:14px;font-size:11px;font-family:monospace;color:var(--text-3);background:rgba(255,255,255,.8);padding:2px 7px;border-radius:5px">5:30</span>
+            </div>
+            <div style="padding:18px 20px 20px">
+              <h3 style="font-size:16px;font-weight:600;color:var(--text-1);line-height:1.35;margin-bottom:6px">Fingerstyle Basics — Travis Picking</h3>
+              <p style="font-size:13px;color:var(--text-3)">4 key points<span style="color:var(--warm-200)"> &middot; </span>156 comparisons</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light)">
+                <div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;background:linear-gradient(135deg,#93c5fd,#3b82f6);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);box-shadow:var(--shadow-sm)"><span style="font-size:9px;font-weight:700;color:#fff">MK</span></div><span style="font-size:12px;color:var(--text-3)">MikeK</span></div>
+                <div style="display:flex;align-items:center;gap:5px"><span style="font-size:14px;font-weight:700;color:var(--accent)">58</span><span style="font-size:10px;color:var(--text-4);font-weight:500">avg</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card">
+            <div class="video-area" style="height:190px;display:flex;align-items:center;justify-content:center;border-radius:15px 15px 0 0">
+              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.8);z-index:1;box-shadow:var(--shadow-md)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text-1)"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="badge" style="position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);color:var(--text-2);border:1px solid rgba(0,0,0,.06)">Vocals</span>
+              <span style="position:absolute;bottom:14px;right:14px;font-size:10px;font-weight:600;color:var(--text-3);background:rgba(255,255,255,.8);padding:3px 8px;border-radius:6px;letter-spacing:.03em">YOUTUBE</span>
+              <span style="position:absolute;bottom:14px;left:14px;font-size:11px;font-family:monospace;color:var(--text-3);background:rgba(255,255,255,.8);padding:2px 7px;border-radius:5px">3:15</span>
+            </div>
+            <div style="padding:18px 20px 20px">
+              <h3 style="font-size:16px;font-weight:600;color:var(--text-1);line-height:1.35;margin-bottom:6px">Breath Control for Belting</h3>
+              <p style="font-size:13px;color:var(--text-3)">5 key points<span style="color:var(--warm-200)"> &middot; </span>203 comparisons</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light)">
+                <div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;background:linear-gradient(135deg,#fcd34d,#f59e0b);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);box-shadow:var(--shadow-sm)"><span style="font-size:9px;font-weight:700;color:#fff">FG</span></div><span style="font-size:12px;color:var(--text-3)">FitGuru</span></div>
+                <div style="display:flex;align-items:center;gap:5px"><span style="font-size:14px;font-weight:700;color:var(--accent)">65</span><span style="font-size:10px;color:var(--text-4);font-weight:500">avg</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card">
+            <div class="video-area" style="height:190px;display:flex;align-items:center;justify-content:center;border-radius:15px 15px 0 0">
+              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.8);z-index:1;box-shadow:var(--shadow-md)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--text-1)"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="badge" style="position:absolute;top:14px;left:14px;background:rgba(255,255,255,.85);color:var(--text-2);border:1px solid rgba(0,0,0,.06)">Drums</span>
+              <span style="position:absolute;bottom:14px;right:14px;font-size:10px;font-weight:600;color:var(--text-3);background:rgba(255,255,255,.8);padding:3px 8px;border-radius:6px;letter-spacing:.03em">UPLOAD</span>
+              <span style="position:absolute;bottom:14px;left:14px;font-size:11px;font-family:monospace;color:var(--text-3);background:rgba(255,255,255,.8);padding:2px 7px;border-radius:5px">2:45</span>
+            </div>
+            <div style="padding:18px 20px 20px">
+              <h3 style="font-size:16px;font-weight:600;color:var(--text-1);line-height:1.35;margin-bottom:6px">Paradiddle Rudiment — Proper Stick Grip</h3>
+              <p style="font-size:13px;color:var(--text-3)">3 key points<span style="color:var(--warm-200)"> &middot; </span>37 comparisons</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light)">
+                <div style="display:flex;align-items:center;gap:8px"><div style="width:26px;height:26px;background:linear-gradient(135deg,#d8b4fe,#a855f7);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);box-shadow:var(--shadow-sm)"><span style="font-size:9px;font-weight:700;color:#fff">CK</span></div><span style="font-size:12px;color:var(--text-3)">ChefKim</span></div>
+                <div style="display:flex;align-items:center;gap:5px"><span style="font-size:14px;font-weight:700;color:var(--accent)">68</span><span style="font-size:10px;color:var(--text-4);font-weight:500">avg</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Nav Panel (VSCode-style) -->
+      <div style="width:200px;flex-shrink:0;order:-1">
+        <div style="position:sticky;top:76px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase">Categories</span>
+            <span style="font-size:10px;color:var(--text-4);font-style:italic">Admin managed</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 14px;font-size:13px;color:var(--text-1);font-weight:600;border-left:2px solid var(--accent);background:var(--accent-bg);border-radius:0 6px 6px 0;text-decoration:none">All <span style="font-size:11px;color:var(--text-4);font-weight:500">42</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Piano <span style="font-size:11px;color:var(--text-4);font-weight:500">12</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Guitar <span style="font-size:11px;color:var(--text-4);font-weight:500">9</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Vocals <span style="font-size:11px;color:var(--text-4);font-weight:500">7</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Drums <span style="font-size:11px;color:var(--text-4);font-weight:500">5</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Music Theory <span style="font-size:11px;color:var(--text-4);font-weight:500">4</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Production <span style="font-size:11px;color:var(--text-4);font-weight:500">3</span></a>
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Violin <span style="font-size:11px;color:var(--text-4);font-weight:500">2</span></a>
+          </div>
+
+          <div style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase;margin-top:32px;margin-bottom:14px">Recent</div>
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <a href="#" style="display:flex;align-items:center;padding:7px 12px 7px 16px;font-size:13px;color:var(--accent);font-weight:600;border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none">April 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">March 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">February 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">January 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">December 2025</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">November 2025</a>
+          </div>
+
+          <div style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase;margin-top:32px;margin-bottom:14px">Popular Tags</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">beginner</span>
+            <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">technique</span>
+            <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">form</span>
+            <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">safety</span>
+            <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">pro-tips</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BENCHMARK VIEW ═══ -->
+<div id="screen-view" class="screen">
+  <div style="max-width:1120px;margin:0 auto;padding:36px 32px">
+    <div class="video-area" style="border-radius:20px;height:460px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);box-shadow:var(--shadow-md)">
+      <div style="width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.9);cursor:pointer;z-index:1;box-shadow:var(--shadow-lg);transition:all .25s" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="var(--text-1)"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <span class="badge" style="position:absolute;top:18px;left:18px;background:rgba(255,255,255,.85);color:var(--text-2);border:1px solid rgba(0,0,0,.06);font-size:12px">Cooking</span>
+      <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(26,25,23,.65),transparent);padding:48px 22px 18px;border-radius:0 0 19px 19px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button style="background:none;border:none;color:rgba(255,255,255,.75);cursor:pointer;padding:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+          <span style="font-size:11px;font-family:ui-monospace,monospace;color:rgba(255,255,255,.5)">0:00 / 3:42</span>
+          <div style="flex:1;background:rgba(255,255,255,.2);border-radius:9999px;height:4px;position:relative;cursor:pointer">
+            <div style="background:#fff;border-radius:9999px;height:4px;width:0"></div>
+            <div class="kp-dot" style="left:12%;background:var(--green)"></div>
+            <div class="kp-dot" style="left:28%;background:var(--green)"></div>
+            <div class="kp-dot" style="left:45%;background:var(--green)"></div>
+            <div class="kp-dot" style="left:67%;background:var(--accent-soft)"></div>
+            <div class="kp-dot" style="left:89%;background:var(--green)"></div>
+          </div>
+          <div style="display:flex;gap:3px">
+            <button style="font-size:10px;color:rgba(255,255,255,.4);background:none;border:none;padding:3px 5px;cursor:pointer;font-family:inherit;border-radius:4px">0.25x</button>
+            <button style="font-size:10px;color:rgba(255,255,255,.4);background:none;border:none;padding:3px 5px;cursor:pointer;font-family:inherit;border-radius:4px">0.5x</button>
+            <button style="font-size:10px;color:#fff;background:rgba(255,255,255,.15);border:none;padding:3px 5px;cursor:pointer;font-weight:600;font-family:inherit;border-radius:4px">1x</button>
+            <button style="font-size:10px;color:rgba(255,255,255,.4);background:none;border:none;padding:3px 5px;cursor:pointer;font-family:inherit;border-radius:4px">2x</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px">
+      <div>
+        <h1 class="serif" style="font-size:28px;color:var(--text-1);font-weight:400;letter-spacing:-.01em">Perfect Pour-Over Coffee Technique</h1>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--text-3)">
+          <span class="badge" style="background:var(--warm-50);color:var(--text-2);border:1px solid var(--border)">Cooking</span>
+          5 key points<span style="color:var(--warm-200)">&middot;</span>128 comparisons<span style="color:var(--warm-200)">&middot;</span>by JaneDoe
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="showScreen('results')" style="white-space:nowrap;padding:12px 24px;border-radius:12px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        COMPARE
+      </button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:5fr 3fr;gap:36px;margin-top:36px">
+      <div>
+        <h2 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Key Points</h2>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:14px;padding:16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)';this.style.background='var(--accent-bg)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--white)'">
+            <span style="font-size:12px;font-family:ui-monospace,monospace;background:var(--accent-bg);color:var(--accent);padding:4px 10px;border-radius:6px;font-weight:600;flex-shrink:0;height:fit-content;border:1px solid var(--accent-border)">0:27</span>
+            <div><div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Wet the filter first</div><div style="font-size:13px;color:var(--text-3);line-height:1.55">Rinse the paper filter with hot water to remove paper taste and preheat.</div></div>
+          </div>
+          <div style="display:flex;gap:14px;padding:16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)';this.style.background='var(--accent-bg)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--white)'">
+            <span style="font-size:12px;font-family:ui-monospace,monospace;background:var(--accent-bg);color:var(--accent);padding:4px 10px;border-radius:6px;font-weight:600;flex-shrink:0;height:fit-content;border:1px solid var(--accent-border)">1:02</span>
+            <div><div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Bloom phase</div><div style="font-size:13px;color:var(--text-3);line-height:1.55">Pour just enough to saturate the grounds. Wait 30-45 seconds.</div></div>
+          </div>
+          <div style="display:flex;gap:14px;padding:16px;background:var(--white);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)';this.style.background='var(--accent-bg)'" onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--white)'">
+            <span style="font-size:12px;font-family:ui-monospace,monospace;background:var(--accent-bg);color:var(--accent);padding:4px 10px;border-radius:6px;font-weight:600;flex-shrink:0;height:fit-content;border:1px solid var(--accent-border)">1:38</span>
+            <div><div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Circular pour pattern</div><div style="font-size:13px;color:var(--text-3);line-height:1.55">Pour in slow, concentric circles from center outward.</div></div>
+          </div>
+        </div>
+
+        <h2 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-top:36px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between">
+          Community Tips
+          <button style="font-size:12px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;font-family:inherit;letter-spacing:0;text-transform:none">+ Add Tip</button>
+        </h2>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="padding:16px;background:var(--white);border:1px solid var(--border);border-radius:12px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-size:10px;font-family:ui-monospace,monospace;background:var(--rose-soft);color:#c06080;padding:3px 8px;border-radius:5px;font-weight:600">0:35</span>
+              <div style="width:20px;height:20px;background:linear-gradient(135deg,#a8e6cf,#55c89a);border-radius:50%;display:flex;align-items:center;justify-content:center"><span style="font-size:7px;font-weight:700;color:#fff">AC</span></div>
+              <span style="font-size:12px;color:var(--text-2);font-weight:500">AlexC</span>
+              <span style="font-size:11px;color:var(--text-4)">&middot; 3d ago</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-2);line-height:1.55;margin:0">Pro tip: use water just off the boil (~200&deg;F). Too hot and you'll scorch the grounds.</p>
+            <button class="upvote" style="margin-top:8px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg> 12</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div>
+        <h2 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Leaderboard</h2>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)">
+          <div style="padding:12px 16px;display:flex;align-items:center;gap:12px;background:rgba(251,191,36,.06);border-bottom:1px solid var(--border-light)">
+            <span style="font-size:13px;font-weight:700;color:var(--amber);width:18px;text-align:center">1</span>
+            <div style="width:26px;height:26px;background:linear-gradient(135deg,#fcd34d,#f59e0b);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white);box-shadow:var(--shadow-sm)"><span style="font-size:9px;font-weight:700;color:#fff">KL</span></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text-1)">KayLee</div><div style="font-size:11px;color:var(--text-4)">5 attempts</div></div>
+            <span style="font-size:16px;font-weight:700;color:var(--amber)">96</span>
+          </div>
+          <div style="padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-light)">
+            <span style="font-size:13px;font-weight:700;color:var(--text-4);width:18px;text-align:center">2</span>
+            <div style="width:26px;height:26px;background:var(--warm-100);border-radius:50%;display:flex;align-items:center;justify-content:center"><span style="font-size:9px;font-weight:700;color:var(--text-3)">TM</span></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text-1)">TomM</div><div style="font-size:11px;color:var(--text-4)">3 attempts</div></div>
+            <span style="font-size:16px;font-weight:700;color:var(--text-2)">91</span>
+          </div>
+          <div style="padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-light)">
+            <span style="font-size:13px;font-weight:700;color:var(--text-4);width:18px;text-align:center">3</span>
+            <div style="width:26px;height:26px;background:var(--warm-100);border-radius:50%;display:flex;align-items:center;justify-content:center"><span style="font-size:9px;font-weight:700;color:var(--text-3)">JW</span></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--text-1)">JenW</div><div style="font-size:11px;color:var(--text-4)">8 attempts</div></div>
+            <span style="font-size:16px;font-weight:700;color:var(--text-2)">87</span>
+          </div>
+          <div style="padding:12px 16px;display:flex;align-items:center;gap:12px;background:var(--accent-bg);border-left:3px solid var(--accent)">
+            <span style="font-size:13px;font-weight:700;color:var(--text-4);width:18px;text-align:center">7</span>
+            <div style="width:26px;height:26px;background:linear-gradient(135deg,var(--rose),var(--accent-soft));border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--white)"><span style="font-size:9px;font-weight:700;color:#fff">YZ</span></div>
+            <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--accent)">You</div><div style="font-size:11px;color:var(--text-4)">2 attempts</div></div>
+            <span style="font-size:16px;font-weight:700;color:var(--accent)">68</span>
+          </div>
+        </div>
+
+        <h3 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-top:28px;margin-bottom:10px">Your Attempts</h3>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div onclick="showScreen('results')" style="padding:14px;background:var(--white);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div><div style="font-size:13px;font-weight:600;color:var(--text-1)">Attempt #2</div><div style="font-size:11px;color:var(--text-4);margin-top:2px">Apr 17 &middot; Score: 68</div></div>
+            <span class="badge" style="background:rgba(76,175,130,.1);color:var(--green);border:1px solid rgba(76,175,130,.2)">+16</span>
+          </div>
+          <div style="padding:14px;background:var(--white);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div><div style="font-size:13px;font-weight:600;color:var(--text-1)">Attempt #1</div><div style="font-size:11px;color:var(--text-4);margin-top:2px">Apr 15 &middot; Score: 52</div></div>
+            <span style="font-size:11px;color:var(--text-4);font-weight:500">First</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AI RESULTS ═══ -->
+<div id="screen-results" class="screen">
+  <div style="max-width:920px;margin:0 auto;padding:40px 32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:36px">
+      <div>
+        <button onclick="showScreen('view')" style="font-size:12px;color:var(--text-4);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;margin-bottom:8px;font-family:inherit;font-weight:500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Back to benchmark</button>
+        <h1 class="serif" style="font-size:28px;color:var(--text-1);font-weight:400">Analysis Results</h1>
+        <p style="font-size:13px;color:var(--text-4);margin-top:4px">Attempt #3 &middot; Claude &middot; Apr 17, 2026</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline">Side-by-Side</button>
+        <button class="btn btn-primary">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Score -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px;margin-bottom:36px;box-shadow:var(--shadow-sm)">
+      <div style="display:flex;align-items:center;gap:44px">
+        <div class="score-ring" style="background:conic-gradient(var(--accent) 0% 73%,var(--warm-100) 73% 100%)">
+          <div style="width:108px;height:108px;background:var(--white);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <span style="font-size:40px;font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.02em">73</span>
+            <span style="font-size:11px;color:var(--text-4);font-weight:500">/ 100</span>
+          </div>
+        </div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+            <span class="serif" style="font-size:20px;color:var(--text-1)">Great improvement!</span>
+            <span class="badge" style="background:rgba(76,175,130,.1);color:var(--green);border:1px solid rgba(76,175,130,.15)">+5 from last</span>
+          </div>
+          <p style="font-size:14px;color:var(--text-3);margin-bottom:24px">Pour pattern improved significantly. Focus on water level next.</p>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:14px"><span style="font-size:12px;color:var(--text-2);width:100px;font-weight:500">Wet the filter</span><div class="progress-bar" style="flex:1"><div style="width:70%;background:var(--amber)"></div></div><span style="font-size:12px;color:var(--text-2);width:42px;text-align:right;font-weight:600;font-family:ui-monospace,monospace">14/20</span></div>
+            <div style="display:flex;align-items:center;gap:14px"><span style="font-size:12px;color:var(--text-2);width:100px;font-weight:500">Bloom phase</span><div class="progress-bar" style="flex:1"><div style="width:90%;background:var(--green)"></div></div><span style="font-size:12px;color:var(--text-2);width:42px;text-align:right;font-weight:600;font-family:ui-monospace,monospace">18/20</span></div>
+            <div style="display:flex;align-items:center;gap:14px"><span style="font-size:12px;color:var(--text-2);width:100px;font-weight:500">Circular pour</span><div class="progress-bar" style="flex:1"><div style="width:65%;background:var(--amber)"></div></div><span style="font-size:12px;color:var(--text-2);width:42px;text-align:right;font-weight:600;font-family:ui-monospace,monospace">13/20</span></div>
+            <div style="display:flex;align-items:center;gap:14px"><span style="font-size:12px;color:var(--text-2);width:100px;font-weight:500">Water level</span><div class="progress-bar" style="flex:1"><div style="width:40%;background:var(--red)"></div></div><span style="font-size:12px;color:var(--text-2);width:42px;text-align:right;font-weight:600;font-family:ui-monospace,monospace">8/20</span></div>
+            <div style="display:flex;align-items:center;gap:14px"><span style="font-size:12px;color:var(--text-2);width:100px;font-weight:500">Final draw</span><div class="progress-bar" style="flex:1"><div style="width:100%;background:var(--green)"></div></div><span style="font-size:12px;color:var(--green);width:42px;text-align:right;font-weight:600;font-family:ui-monospace,monospace">20/20</span></div>
+          </div>
+        </div>
+        <div style="flex-shrink:0;text-align:center;padding-left:36px;border-left:1px solid var(--border-light)">
+          <div style="font-size:10px;color:var(--text-4);font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px">History</div>
+          <div style="display:flex;align-items:flex-end;gap:6px;height:68px;margin-bottom:10px">
+            <div style="width:26px;background:var(--warm-100);border-radius:4px 4px 0 0;height:42%"></div>
+            <div style="width:26px;background:var(--accent-bg);border:1px solid var(--accent-border);border-bottom:none;border-radius:4px 4px 0 0;height:55%"></div>
+            <div style="width:26px;background:var(--accent);border-radius:4px 4px 0 0;height:60%;box-shadow:0 -2px 8px rgba(108,99,255,.2)"></div>
+          </div>
+          <div style="font-size:12px;color:var(--text-3)">52 &rarr; 68 &rarr; <span style="color:var(--accent);font-weight:700">73</span></div>
+          <button onclick="showScreen('progress')" style="font-size:12px;color:var(--accent);background:none;border:none;cursor:pointer;margin-top:6px;font-weight:600;font-family:inherit">Full progress &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px">Key Feedback</h2>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="sev-major">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--warm-50);color:var(--text-2);padding:4px 10px;border-radius:6px;font-weight:600">2:29</span>
+          <span class="badge" style="background:rgba(212,92,92,.1);color:var(--red);border:1px solid rgba(212,92,92,.2)">8/20 &middot; Major</span>
+          <span style="font-size:12px;color:var(--text-4)">Water level management</span>
+        </div>
+        <div style="font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:8px">Water level still dropping too low</div>
+        <p style="font-size:13px;color:var(--text-3);line-height:1.6;margin:0">Improved from attempt #2 but water still drains completely once.</p>
+        <div style="margin-top:16px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:10px;padding:16px;display:flex;gap:10px">
+          <svg style="color:var(--accent);flex-shrink:0;margin-top:1px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.6;margin:0"><strong style="color:var(--text-1)">Suggestion:</strong> Try pouring in a continuous slow stream rather than intervals.</p>
+        </div>
+      </div>
+
+      <div class="sev-moderate">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--warm-50);color:var(--text-2);padding:4px 10px;border-radius:6px;font-weight:600">1:38</span>
+          <span class="badge" style="background:rgba(212,162,76,.1);color:var(--amber);border:1px solid rgba(212,162,76,.2)">13/20 &middot; Moderate</span>
+          <span style="font-size:12px;color:var(--text-4)">Circular pour</span>
+        </div>
+        <div style="font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:8px">Pour circles improved but still uneven</div>
+        <p style="font-size:13px;color:var(--text-3);line-height:1.6;margin:0">Much better! Speed varies in the outer ring.</p>
+        <div style="margin-top:16px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:10px;padding:16px;display:flex;gap:10px">
+          <svg style="color:var(--accent);flex-shrink:0;margin-top:1px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.6;margin:0"><strong style="color:var(--text-1)">Suggestion:</strong> Count "one-mississippi" per full circle for consistent speed.</p>
+        </div>
+      </div>
+
+      <div class="sev-minor">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--warm-50);color:var(--text-2);padding:4px 10px;border-radius:6px;font-weight:600">0:27</span>
+          <span class="badge" style="background:rgba(76,175,130,.1);color:var(--green);border:1px solid rgba(76,175,130,.2)">14/20 &middot; Minor</span>
+          <span style="font-size:12px;color:var(--text-4)">Wet the filter</span>
+        </div>
+        <div style="font-size:15px;font-weight:600;color:var(--text-1);margin-bottom:8px">Good coverage, forgot to discard water</div>
+        <div style="margin-top:12px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:10px;padding:16px;display:flex;gap:10px">
+          <svg style="color:var(--accent);flex-shrink:0;margin-top:1px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <p style="font-size:13px;color:var(--text-2);line-height:1.6;margin:0"><strong style="color:var(--text-1)">Suggestion:</strong> After rinsing, dump the water from the mug before placing the dripper back.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+n).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(t=>t.classList.remove('active'));
+  const l=document.getElementById('nav-'+n);if(l)l.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
