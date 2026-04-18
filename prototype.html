@@ -220,12 +220,22 @@ a{text-decoration:none;color:inherit}
       <!-- Left Nav Panel (VSCode-style) -->
       <div style="width:200px;flex-shrink:0;order:-1">
         <div style="position:sticky;top:76px">
+          <div style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px">Recent</div>
+          <div style="display:flex;flex-direction:column;gap:1px;margin-bottom:28px">
+            <a href="#" style="display:flex;align-items:center;padding:7px 12px 7px 14px;font-size:13px;color:var(--accent);font-weight:600;border-left:2px solid var(--accent);background:var(--accent-bg);border-radius:0 6px 6px 0;text-decoration:none">April 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">March 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">February 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">January 2026</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">December 2025</a>
+            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">November 2025</a>
+          </div>
+
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
             <span style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase">Categories</span>
             <span style="font-size:10px;color:var(--text-4);font-style:italic">Admin managed</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:1px">
-            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 14px;font-size:13px;color:var(--text-1);font-weight:600;border-left:2px solid var(--accent);background:var(--accent-bg);border-radius:0 6px 6px 0;text-decoration:none">All <span style="font-size:11px;color:var(--text-4);font-weight:500">42</span></a>
+          <div style="display:flex;flex-direction:column;gap:1px;margin-bottom:28px">
+            <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">All <span style="font-size:11px;color:var(--text-4);font-weight:500">42</span></a>
             <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Piano <span style="font-size:11px;color:var(--text-4);font-weight:500">12</span></a>
             <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Guitar <span style="font-size:11px;color:var(--text-4);font-weight:500">9</span></a>
             <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Vocals <span style="font-size:11px;color:var(--text-4);font-weight:500">7</span></a>
@@ -235,17 +245,7 @@ a{text-decoration:none;color:inherit}
             <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)';this.style.background='var(--warm-50)'" onmouseout="this.style.color='var(--text-3)';this.style.background='transparent'">Violin <span style="font-size:11px;color:var(--text-4);font-weight:500">2</span></a>
           </div>
 
-          <div style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase;margin-top:32px;margin-bottom:14px">Recent</div>
-          <div style="display:flex;flex-direction:column;gap:1px">
-            <a href="#" style="display:flex;align-items:center;padding:7px 12px 7px 16px;font-size:13px;color:var(--accent);font-weight:600;border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none">April 2026</a>
-            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">March 2026</a>
-            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">February 2026</a>
-            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">January 2026</a>
-            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">December 2025</a>
-            <a href="#" style="padding:7px 12px 7px 16px;font-size:13px;color:var(--text-3);border-left:2px solid transparent;text-decoration:none;transition:all .15s" onmouseover="this.style.color='var(--text-1)'" onmouseout="this.style.color='var(--text-3)'">November 2025</a>
-          </div>
-
-          <div style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase;margin-top:32px;margin-bottom:14px">Popular Tags</div>
+          <div style="font-size:10px;font-weight:600;color:var(--text-4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px">Popular Tags</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
             <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">beginner</span>
             <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">technique</span>
@@ -254,6 +254,210 @@ a{text-decoration:none;color:inherit}
             <span style="font-size:11px;color:var(--text-3);background:var(--warm-50);border:1px solid var(--border-light);padding:4px 10px;border-radius:100px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--warm-200)'" onmouseout="this.style.borderColor='var(--border-light)'">pro-tips</span>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ UPLOAD ═══ -->
+<div id="screen-upload" class="screen">
+  <div style="max-width:720px;margin:0 auto;padding:36px 32px">
+    <button onclick="showScreen('landing')" style="font-size:12px;color:var(--text-4);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;margin-bottom:16px;font-family:inherit;font-weight:500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Back to browse</button>
+    <h1 class="serif" style="font-size:28px;color:var(--text-1);font-weight:400;margin-bottom:4px">New Benchmark</h1>
+    <p style="font-size:14px;color:var(--text-3);margin-bottom:32px">Add a reference video that others can learn from and compare against.</p>
+
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <!-- Video Source -->
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px">Video Source</label>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          <button id="src-link" onclick="showVideoSrc('link')" class="src-tab active" style="background:var(--white);border:1.5px solid var(--accent-border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;font-family:inherit;transition:all .15s">
+            <div style="font-size:22px;margin-bottom:4px">&#128279;</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-1)">Paste Link</div>
+            <div style="font-size:11px;color:var(--text-4);margin-top:2px">YouTube, Vimeo, direct URL</div>
+          </button>
+          <button id="src-gdrive" onclick="showVideoSrc('gdrive')" class="src-tab" style="background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;font-family:inherit;transition:all .15s">
+            <div style="font-size:22px;margin-bottom:4px">&#128194;</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text-1)">Google Drive</div>
+            <div style="font-size:11px;color:var(--text-4);margin-top:2px">Browse your files</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Link Input (default) -->
+      <div id="vsrc-link">
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Video URL</label>
+        <div style="display:flex;gap:8px">
+          <input type="url" placeholder="https://youtube.com/watch?v=..." style="flex:1;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--text-1);outline:none;font-family:inherit" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+          <button class="btn btn-outline" style="padding:10px 18px;flex-shrink:0">Verify</button>
+        </div>
+        <p style="font-size:11px;color:var(--text-4);margin-top:6px">Supports YouTube, Google Drive (shared), Vimeo, and direct video URLs</p>
+        <!-- Verified preview -->
+        <div style="margin-top:12px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:center;gap:14px">
+          <div class="video-area" style="width:96px;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".4"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Chopin Nocturne Op.9 No.2 — Full Performance</div>
+            <div style="font-size:11px;color:var(--text-4);margin-top:2px">4:12 &middot; YouTube &middot; 1080p</div>
+            <div style="font-size:11px;color:var(--green);font-weight:600;margin-top:3px;display:flex;align-items:center;gap:4px">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Video verified and accessible
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Drive (hidden) -->
+      <div id="vsrc-gdrive" style="display:none">
+        <div style="background:var(--white);border:1.5px dashed var(--border);border-radius:14px;padding:40px;text-align:center">
+          <div style="font-size:28px;margin-bottom:8px">&#128194;</div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:4px">Connect Google Drive</div>
+          <p style="font-size:13px;color:var(--text-3);margin-bottom:16px">Browse and select a video from your Drive</p>
+          <button class="btn btn-outline" style="margin:0 auto">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Sign in with Google
+          </button>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Title</label>
+        <input type="text" value="Chopin Nocturne Op.9 No.2 — Hand Position" style="width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--text-1);outline:none;font-family:inherit;box-sizing:border-box" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+      </div>
+
+      <!-- Category -->
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Category</label>
+        <select style="width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--text-1);outline:none;font-family:inherit;cursor:pointer;box-sizing:border-box;appearance:auto" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+          <option value="">Select a category...</option>
+          <option selected>Piano</option><option>Guitar</option><option>Vocals</option>
+          <option>Drums</option><option>Music Theory</option><option>Production</option><option>Violin</option>
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px">Description</label>
+        <textarea rows="3" placeholder="Describe what this benchmark demonstrates..." style="width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--text-1);outline:none;font-family:inherit;resize:vertical;box-sizing:border-box" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+
+      <!-- Visibility -->
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 20px">
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1)">Public benchmark</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px">Anyone can view and compare against this</div>
+        </div>
+        <div style="width:44px;height:24px;background:var(--accent);border-radius:12px;position:relative;cursor:pointer">
+          <div style="width:20px;height:20px;background:var(--white);border-radius:50%;position:absolute;right:2px;top:2px;box-shadow:var(--shadow-sm)"></div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button onclick="showScreen('keypoints')" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:14px;border-radius:12px;letter-spacing:.02em">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        UPLOAD & ANALYZE
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ KEY POINTS EDITOR ═══ -->
+<div id="screen-keypoints" class="screen">
+  <div style="max-width:1100px;margin:0 auto;padding:36px 32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px">
+      <div>
+        <h1 class="serif" style="font-size:24px;color:var(--text-1);font-weight:400">Key Points Editor</h1>
+        <p style="font-size:13px;color:var(--text-3);margin-top:4px">AI extracted 5 key points. Edit, add, or remove as needed.</p>
+      </div>
+      <button onclick="showScreen('view')" class="btn btn-primary" style="padding:10px 22px;border-radius:10px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        SAVE BENCHMARK
+      </button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <!-- Video -->
+      <div>
+        <div class="video-area" style="border-radius:16px;height:340px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.8);cursor:pointer;z-index:1;box-shadow:var(--shadow-md)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text-1)"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(26,25,23,.6),transparent);padding:36px 16px 14px;border-radius:0 0 15px 15px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:11px;font-family:ui-monospace,monospace;color:rgba(255,255,255,.5)">1:24 / 4:12</span>
+              <div style="flex:1;background:rgba(255,255,255,.2);border-radius:9999px;height:4px;position:relative">
+                <div style="background:#fff;border-radius:9999px;height:4px;width:33%"></div>
+                <div class="kp-dot" style="left:11%;background:var(--green)"></div>
+                <div class="kp-dot" style="left:24%;background:var(--green)"></div>
+                <div class="kp-dot" style="left:40%;background:var(--green)"></div>
+                <div class="kp-dot" style="left:62%;background:var(--green)"></div>
+                <div class="kp-dot" style="left:85%;background:var(--green)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Points List -->
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--accent-bg);color:var(--accent);padding:3px 8px;border-radius:5px;font-weight:600;border:1px solid var(--accent-border)">0:28</span>
+              <span class="badge" style="background:rgba(76,175,130,.1);color:var(--green);border:1px solid rgba(76,175,130,.15)">AI</span>
+              <span style="font-size:11px;color:var(--text-4)">20 pts</span>
+            </div>
+            <button style="color:var(--text-4);background:none;border:none;cursor:pointer;font-size:14px;line-height:1" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-4)'">&times;</button>
+          </div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Wrist position at opening</div>
+          <div style="font-size:12px;color:var(--text-3);line-height:1.5">Curved wrist, relaxed fingers hovering over keys. Thumb naturally aligned.</div>
+        </div>
+
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--accent-bg);color:var(--accent);padding:3px 8px;border-radius:5px;font-weight:600;border:1px solid var(--accent-border)">1:02</span>
+              <span class="badge" style="background:rgba(76,175,130,.1);color:var(--green);border:1px solid rgba(76,175,130,.15)">AI</span>
+              <span style="font-size:11px;color:var(--text-4)">20 pts</span>
+            </div>
+            <button style="color:var(--text-4);background:none;border:none;cursor:pointer;font-size:14px;line-height:1" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-4)'">&times;</button>
+          </div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Left hand melody legato</div>
+          <div style="font-size:12px;color:var(--text-3);line-height:1.5">Smooth connection between notes. No gaps or overlaps in the melody line.</div>
+        </div>
+
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--accent-bg);color:var(--accent);padding:3px 8px;border-radius:5px;font-weight:600;border:1px solid var(--accent-border)">1:48</span>
+              <span class="badge" style="background:rgba(76,175,130,.1);color:var(--green);border:1px solid rgba(76,175,130,.15)">AI</span>
+              <span style="font-size:11px;color:var(--text-4)">20 pts</span>
+            </div>
+            <button style="color:var(--text-4);background:none;border:none;cursor:pointer;font-size:14px;line-height:1" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-4)'">&times;</button>
+          </div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Pedal technique at transition</div>
+          <div style="font-size:12px;color:var(--text-3);line-height:1.5">Half-pedal lift at phrase boundary. Clean release without blurring harmonics.</div>
+        </div>
+
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:11px;font-family:ui-monospace,monospace;background:var(--rose-soft);color:#c06080;padding:3px 8px;border-radius:5px;font-weight:600">2:35</span>
+              <span class="badge" style="background:var(--rose-soft);color:#c06080;border:1px solid rgba(232,160,180,.2)">Manual</span>
+              <span style="font-size:11px;color:var(--text-4)">20 pts</span>
+            </div>
+            <button style="color:var(--text-4);background:none;border:none;cursor:pointer;font-size:14px;line-height:1" onmouseover="this.style.color='var(--red)'" onmouseout="this.style.color='var(--text-4)'">&times;</button>
+          </div>
+          <div style="font-size:14px;font-weight:600;color:var(--text-1);margin-bottom:3px">Dynamic contrast in B section</div>
+          <div style="font-size:12px;color:var(--text-3);line-height:1.5">Clear shift from piano to forte. Gradual crescendo, not abrupt.</div>
+        </div>
+
+        <button style="width:100%;border:1.5px dashed var(--border);border-radius:12px;padding:14px;font-size:13px;font-weight:600;color:var(--text-3);background:transparent;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-3)'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add Key Point
+        </button>
       </div>
     </div>
   </div>
@@ -482,7 +686,291 @@ a{text-decoration:none;color:inherit}
   </div>
 </div>
 
+<!-- ═══ DASHBOARD ═══ -->
+<div id="screen-dashboard" class="screen">
+  <div style="max-width:1100px;margin:0 auto;padding:36px 32px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+      <div>
+        <h1 class="serif" style="font-size:28px;color:var(--text-1);font-weight:400">Dashboard</h1>
+        <p style="font-size:13px;color:var(--text-3);margin-top:4px">Your benchmarks, comparisons, and activity</p>
+      </div>
+      <button onclick="showScreen('upload')" class="btn btn-primary" style="padding:10px 20px;border-radius:10px;font-size:12px;letter-spacing:.03em">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        NEW BENCHMARK
+      </button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:5fr 3fr;gap:36px">
+      <!-- Main -->
+      <div>
+        <!-- Quick Stats -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px">
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px">
+            <div style="font-size:11px;color:var(--text-4);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Attempts</div>
+            <div style="font-size:28px;font-weight:700;color:var(--text-1);letter-spacing:-.02em">7</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px">
+            <div style="font-size:11px;color:var(--text-4);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Best Score</div>
+            <div style="font-size:28px;font-weight:700;color:var(--accent);letter-spacing:-.02em">73</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px">
+            <div style="font-size:11px;color:var(--text-4);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Avg Growth</div>
+            <div style="font-size:28px;font-weight:700;color:var(--green);letter-spacing:-.02em">+11</div>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:18px 20px">
+            <div style="font-size:11px;color:var(--text-4);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Streak</div>
+            <div style="font-size:28px;font-weight:700;color:var(--amber);letter-spacing:-.02em">3<span style="font-size:13px;font-weight:500;color:var(--text-4);margin-left:2px">days</span></div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <h2 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Recent Activity</h2>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div onclick="showScreen('results')" style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div class="video-area" style="width:72px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".5"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:var(--text-1)">Chopin Nocturne &middot; Attempt #3</div>
+              <div style="font-size:12px;color:var(--text-4);margin-top:2px">Apr 17 &middot; AI Analysis &middot; Piano</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:20px;font-weight:700;color:var(--accent)">73</div>
+              <div style="font-size:11px;color:var(--green);font-weight:600">+5</div>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div class="video-area" style="width:72px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".5"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:var(--text-1)">Breath Control for Belting &middot; Attempt #1</div>
+              <div style="font-size:12px;color:var(--text-4);margin-top:2px">Apr 15 &middot; AI Analysis &middot; Vocals</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:20px;font-weight:700;color:var(--accent)">61</div>
+              <div style="font-size:11px;color:var(--text-4);font-weight:500">First</div>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div class="video-area" style="width:72px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".5"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:var(--text-1)">Chopin Nocturne &middot; Attempt #2</div>
+              <div style="font-size:12px;color:var(--text-4);margin-top:2px">Apr 10 &middot; AI Analysis &middot; Piano</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:20px;font-weight:700;color:var(--accent)">68</div>
+              <div style="font-size:11px;color:var(--green);font-weight:600">+16</div>
+            </div>
+          </div>
+
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--accent-border)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div class="video-area" style="width:72px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".5"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:14px;font-weight:600;color:var(--text-1)">Travis Picking &middot; Attempt #1</div>
+              <div style="font-size:12px;color:var(--text-4);margin-top:2px">Apr 7 &middot; View & Compare &middot; Guitar</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div style="font-size:13px;color:var(--text-4);font-weight:500">No score</div>
+              <div style="font-size:11px;color:var(--text-4)">Manual</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div>
+        <!-- Calendar -->
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm);margin-bottom:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span style="font-size:13px;font-weight:600;color:var(--text-1)">April 2026</span>
+            <div style="display:flex;gap:4px">
+              <button style="width:26px;height:26px;border-radius:6px;background:var(--warm-50);border:1px solid var(--border-light);color:var(--text-3);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button style="width:26px;height:26px;border-radius:6px;background:var(--warm-50);border:1px solid var(--border-light);color:var(--text-3);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-bottom:4px">
+            <span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">M</span><span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">T</span><span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">W</span><span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">T</span><span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">F</span><span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">S</span><span style="font-size:10px;color:var(--text-4);font-weight:600;padding:3px 0">S</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+            <div class="cal-day dim">30</div><div class="cal-day dim">31</div>
+            <div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day has-act">3</div><div class="cal-day">4</div><div class="cal-day">5</div>
+            <div class="cal-day">6</div><div class="cal-day has-act">7</div><div class="cal-day">8</div><div class="cal-day">9</div><div class="cal-day has-act">10</div><div class="cal-day">11</div><div class="cal-day">12</div>
+            <div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day has-act">15</div><div class="cal-day">16</div><div class="cal-day has-act">17</div><div class="cal-day today">18</div><div class="cal-day">19</div>
+            <div class="cal-day">20</div><div class="cal-day">21</div><div class="cal-day">22</div><div class="cal-day">23</div><div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div>
+            <div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div><div class="cal-day dim">1</div><div class="cal-day dim">2</div><div class="cal-day dim">3</div>
+          </div>
+        </div>
+
+        <!-- Your Benchmarks -->
+        <h3 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Your Benchmarks</h3>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+          <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border-light);cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--warm-50)'" onmouseout="this.style.background='transparent'">
+            <div class="video-area" style="width:48px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".4"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Scales in C Major</div>
+              <div style="font-size:11px;color:var(--text-4)">Piano &middot; 4 key points</div>
+            </div>
+          </div>
+          <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--warm-50)'" onmouseout="this.style.background='transparent'">
+            <div class="video-area" style="width:48px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="var(--text-2)" opacity=".4"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Vibrato Technique</div>
+              <div style="font-size:11px;color:var(--text-4)">Violin &middot; 3 key points</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROGRESS ═══ -->
+<div id="screen-progress" class="screen">
+  <div style="max-width:1000px;margin:0 auto;padding:36px 32px">
+    <div style="margin-bottom:32px">
+      <h1 class="serif" style="font-size:28px;color:var(--text-1);font-weight:400">Your Progress</h1>
+      <p style="font-size:13px;color:var(--text-3);margin-top:4px">Score trends and improvement across categories</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div style="display:flex;gap:6px;margin-bottom:28px">
+      <button class="cat-pill active">All Categories</button>
+      <button class="cat-pill">Piano</button>
+      <button class="cat-pill">Guitar</button>
+      <button class="cat-pill">Vocals</button>
+    </div>
+
+    <!-- Chart -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px;margin-bottom:28px;box-shadow:var(--shadow-sm)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+        <span style="font-size:14px;font-weight:600;color:var(--text-1)">Score Trends</span>
+        <select style="font-size:12px;background:var(--warm-50);border:1px solid var(--border-light);border-radius:6px;padding:5px 10px;color:var(--text-2);font-family:inherit;outline:none;cursor:pointer">
+          <option>Last 30 days</option><option>Last 90 days</option><option>All time</option>
+        </select>
+      </div>
+      <!-- Simulated chart area -->
+      <div style="position:relative;height:200px;border-left:1px solid var(--border-light);border-bottom:1px solid var(--border-light);margin-left:36px">
+        <!-- Y axis labels -->
+        <span style="position:absolute;left:-32px;top:-4px;font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace">100</span>
+        <span style="position:absolute;left:-28px;top:23%;font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace">75</span>
+        <span style="position:absolute;left:-28px;top:48%;font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace">50</span>
+        <span style="position:absolute;left:-28px;top:73%;font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace">25</span>
+        <!-- Grid lines -->
+        <div style="position:absolute;left:0;right:0;top:25%;border-top:1px dashed var(--border-light)"></div>
+        <div style="position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--border-light)"></div>
+        <div style="position:absolute;left:0;right:0;top:75%;border-top:1px dashed var(--border-light)"></div>
+        <!-- Data points connected by lines (simulated with positioned dots) -->
+        <div style="position:absolute;display:flex;align-items:flex-end;gap:0;left:8%;right:8%;bottom:0;height:100%">
+          <!-- Apr 3 - Piano 52 -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+            <div style="width:10px;height:10px;background:var(--accent);border-radius:50%;border:2px solid var(--white);box-shadow:var(--shadow-sm);margin-bottom:calc(52% - 5px);z-index:1"></div>
+            <span style="font-size:9px;color:var(--text-4);margin-top:6px;font-family:ui-monospace,monospace">Apr 3</span>
+          </div>
+          <!-- Apr 7 - Guitar 45 -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+            <div style="width:10px;height:10px;background:var(--rose);border-radius:50%;border:2px solid var(--white);box-shadow:var(--shadow-sm);margin-bottom:calc(45% - 5px);z-index:1"></div>
+            <span style="font-size:9px;color:var(--text-4);margin-top:6px;font-family:ui-monospace,monospace">Apr 7</span>
+          </div>
+          <!-- Apr 10 - Piano 68 -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+            <div style="width:10px;height:10px;background:var(--accent);border-radius:50%;border:2px solid var(--white);box-shadow:var(--shadow-sm);margin-bottom:calc(68% - 5px);z-index:1"></div>
+            <span style="font-size:9px;color:var(--text-4);margin-top:6px;font-family:ui-monospace,monospace">Apr 10</span>
+          </div>
+          <!-- Apr 15 - Vocals 61 -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+            <div style="width:10px;height:10px;background:var(--amber);border-radius:50%;border:2px solid var(--white);box-shadow:var(--shadow-sm);margin-bottom:calc(61% - 5px);z-index:1"></div>
+            <span style="font-size:9px;color:var(--text-4);margin-top:6px;font-family:ui-monospace,monospace">Apr 15</span>
+          </div>
+          <!-- Apr 17 - Piano 73 -->
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+            <div style="width:12px;height:12px;background:var(--accent);border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 3px var(--accent-bg),var(--shadow-sm);margin-bottom:calc(73% - 6px);z-index:1"></div>
+            <span style="font-size:9px;color:var(--accent);margin-top:6px;font-weight:600;font-family:ui-monospace,monospace">Apr 17</span>
+          </div>
+        </div>
+      </div>
+      <!-- Legend -->
+      <div style="display:flex;align-items:center;gap:16px;margin-top:16px;margin-left:36px">
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></div><span style="font-size:11px;color:var(--text-3);font-weight:500">Piano</span></div>
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--rose)"></div><span style="font-size:11px;color:var(--text-3);font-weight:500">Guitar</span></div>
+        <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:var(--amber)"></div><span style="font-size:11px;color:var(--text-3);font-weight:500">Vocals</span></div>
+      </div>
+    </div>
+
+    <!-- Per-Category Cards -->
+    <h2 style="font-size:11px;font-weight:600;color:var(--text-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">By Category</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <div style="width:10px;height:10px;border-radius:3px;background:var(--accent)"></div>
+          <span style="font-size:14px;font-weight:600;color:var(--text-1)">Piano</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Attempts</span><span style="font-weight:600;color:var(--text-1)">3</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Best Score</span><span style="font-weight:600;color:var(--accent)">73</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Avg Growth</span><span style="font-weight:600;color:var(--green)">+10.5</span></div>
+          <div style="margin-top:8px;display:flex;align-items:flex-end;gap:4px;height:40px">
+            <div style="flex:1;background:var(--warm-100);border-radius:3px 3px 0 0;height:52%"></div>
+            <div style="flex:1;background:var(--accent-bg);border:1px solid var(--accent-border);border-bottom:none;border-radius:3px 3px 0 0;height:68%"></div>
+            <div style="flex:1;background:var(--accent);border-radius:3px 3px 0 0;height:73%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace"><span>52</span><span>68</span><span style="color:var(--accent);font-weight:600">73</span></div>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <div style="width:10px;height:10px;border-radius:3px;background:var(--rose)"></div>
+          <span style="font-size:14px;font-weight:600;color:var(--text-1)">Guitar</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Attempts</span><span style="font-weight:600;color:var(--text-1)">1</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Best Score</span><span style="font-weight:600;color:var(--rose)">45</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Avg Growth</span><span style="font-weight:500;color:var(--text-4)">N/A</span></div>
+          <div style="margin-top:8px;display:flex;align-items:flex-end;gap:4px;height:40px">
+            <div style="flex:1;background:var(--rose);border-radius:3px 3px 0 0;height:45%;opacity:.6"></div>
+          </div>
+          <div style="font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace">45</div>
+        </div>
+      </div>
+
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <div style="width:10px;height:10px;border-radius:3px;background:var(--amber)"></div>
+          <span style="font-size:14px;font-weight:600;color:var(--text-1)">Vocals</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Attempts</span><span style="font-weight:600;color:var(--text-1)">1</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Best Score</span><span style="font-weight:600;color:var(--amber)">61</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--text-3)">Avg Growth</span><span style="font-weight:500;color:var(--text-4)">N/A</span></div>
+          <div style="margin-top:8px;display:flex;align-items:flex-end;gap:4px;height:40px">
+            <div style="flex:1;background:var(--amber);border-radius:3px 3px 0 0;height:61%;opacity:.6"></div>
+          </div>
+          <div style="font-size:10px;color:var(--text-4);font-family:ui-monospace,monospace">61</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+function showVideoSrc(t){
+  ['link','gdrive'].forEach(s=>{
+    document.getElementById('vsrc-'+s).style.display=s===t?'block':'none';
+    var btn=document.getElementById('src-'+s);
+    if(btn){btn.style.borderColor=s===t?'var(--accent-border)':'var(--border)';btn.classList.toggle('active',s===t)}
+  });
+}
 function showScreen(n){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+n).classList.add('active');
