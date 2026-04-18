@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+body {
+  background: #faf9f6;
+  color: #4a4843;
+}
+
+::selection {
+  background: #6c63ff;
+  color: #fff;
+}

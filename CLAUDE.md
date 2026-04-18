@@ -4,23 +4,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Fresh Expo TypeScript project (blank slate). React Native 0.81.5, Expo ~54.0.33, React 19.1.0. New Architecture enabled.
+Benchmark Coach — open-source video coaching platform. Users upload reference videos (via links), AI extracts key points, then users compare their attempts for scored feedback. Music domain placeholder.
 
 ## Commands
 
 ```bash
-npm start              # Start Expo dev server
-npm run ios            # Run on iOS simulator
-npm run android        # Run on Android emulator
-npm run web            # Run in browser
+npm run dev          # Start dev server (localhost:3000)
+npm run build        # Production build
+npm run lint         # ESLint
+npx prisma generate  # Regenerate Prisma client after schema changes
+npx prisma db push   # Push schema to Supabase
 ```
-
-No test runner, linter, or formatter is configured yet.
 
 ## Architecture
 
-- **Entry point**: `index.ts` registers the root component via `registerRootComponent`
-- **Root component**: `App.tsx` — single functional component
-- **Styling**: React Native `StyleSheet` API
-- **TypeScript**: strict mode, extends `expo/tsconfig.base`
-- **Config**: `app.json` for Expo settings (portrait orientation, light UI style, tablet support on iOS, edge-to-edge on Android)
+- **Framework**: Next.js 16 (App Router, src/ directory)
+- **Styling**: Tailwind CSS 4 + DM Sans / DM Serif Display fonts
+- **Auth**: NextAuth.js (Google, GitHub, email)
+- **Database**: Supabase (PostgreSQL) via Prisma ORM
+- **State**: Zustand for client-side state
+- **AI**: BYOK (user brings own key) — Claude, GPT-4o, Gemini + Human Review mode
+- **Video**: Links only (YouTube, GDrive, Vimeo) — no file upload
+
+## Key Design Decisions
+
+- Warm cream aesthetic (#faf9f6 bg, Miu Miu-inspired)
+- Categories are admin-managed, not user-created
+- Scoring: 0-100 per attempt, broken down per key point (each worth up to 20)
+- Users can analyze without AI ("Human Review" mode)
+- Video sources: paste link or Google Drive — no direct upload

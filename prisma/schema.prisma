@@ -1,0 +1,124 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  name        String?
+  avatar      String?
+  role        String       @default("user")
+  benchmarks  Benchmark[]
+  comparisons Comparison[]
+  tips        CommunityTip[]
+  accounts    Account[]
+  sessions    Session[]
+  createdAt   DateTime     @default(now())
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Category {
+  id         String      @id @default(cuid())
+  name       String      @unique
+  slug       String      @unique
+  benchmarks Benchmark[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model Benchmark {
+  id           String         @id @default(cuid())
+  title        String
+  description  String?
+  videoUrl     String
+  videoSource  String         @default("link")
+  thumbnailUrl String?
+  duration     String?
+  isPublic     Boolean        @default(false)
+  creator      User           @relation(fields: [creatorId], references: [id])
+  creatorId    String
+  category     Category       @relation(fields: [categoryId], references: [id])
+  categoryId   String
+  keyPoints    KeyPoint[]
+  comparisons  Comparison[]
+  tips         CommunityTip[]
+  createdAt    DateTime       @default(now())
+}
+
+model KeyPoint {
+  id          String    @id @default(cuid())
+  benchmark   Benchmark @relation(fields: [benchmarkId], references: [id], onDelete: Cascade)
+  benchmarkId String
+  timestamp   Float
+  title       String
+  description String?
+  source      String    @default("manual")
+  maxScore    Int       @default(20)
+  createdAt   DateTime  @default(now())
+}
+
+model Comparison {
+  id             String           @id @default(cuid())
+  benchmark      Benchmark        @relation(fields: [benchmarkId], references: [id])
+  benchmarkId    String
+  user           User             @relation(fields: [userId], references: [id])
+  userId         String
+  userVideoUrl   String
+  mode           String
+  aiProvider     String?
+  totalScore     Int?
+  analysis       Json?
+  keyPointScores KeyPointScore[]
+  createdAt      DateTime         @default(now())
+}
+
+model KeyPointScore {
+  id           String     @id @default(cuid())
+  comparison   Comparison @relation(fields: [comparisonId], references: [id], onDelete: Cascade)
+  comparisonId String
+  keyPointId   String
+  score        Int
+  feedback     String?
+  severity     String?
+}
+
+model CommunityTip {
+  id          String    @id @default(cuid())
+  benchmark   Benchmark @relation(fields: [benchmarkId], references: [id], onDelete: Cascade)
+  benchmarkId String
+  author      User      @relation(fields: [authorId], references: [id])
+  authorId    String
+  timestamp   Float
+  content     String
+  upvotes     Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
